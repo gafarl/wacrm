@@ -51,11 +51,11 @@ const SECURITY_HEADERS = [
       "img-src 'self' data: blob: https:",
       // Outbound media previews (blob: from MediaRecorder + file picker)
       // and Supabase public-bucket audio/video the inbox renders.
-      "media-src 'self' blob: https://*.supabase.co",
+      "media-src 'self' blob: https://*.supabase.co https://wacrm-supabase-proxy.gafarbvn.workers.dev",
       "font-src 'self' data:",
       // Supabase REST + realtime (WSS). All Meta API calls happen
       // server-side, so graph.facebook.com does not belong here.
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://wacrm-supabase-proxy.gafarbvn.workers.dev wss://wacrm-supabase-proxy.gafarbvn.workers.dev",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -79,13 +79,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   env: {
     NEXT_PUBLIC_SUPABASE_URL:
-      process.env.NEXT_PUBLIC_SUPABASE_URL || "https://nktgsrhziimppsmjlvrz.supabase.co",
+      process.env.NEXT_PUBLIC_SUPABASE_URL || "https://wacrm-supabase-proxy.gafarbvn.workers.dev",
     NEXT_PUBLIC_SUPABASE_ANON_KEY:
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5rdGdzcmh6aWltcHBzbWpsdnJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMyMDI1NjIsImV4cCI6MjEwODc3ODU2Mn0.owXd2HgeMQMJQEnTFLoGcsIiGC3isyUSuyig3kCqFXA",
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_YzWkM8-x4Sa6J0Hj1tU-QQ_WwJgWUFy",
     SUPABASE_SERVICE_ROLE_KEY:
-      process.env.SUPABASE_SERVICE_ROLE_KEY ||
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5rdGdzcmh6aWltcHBzbWpsdnJ6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MzIwMjU2MiwiZXhwIjoyMTA4Nzc4NTYyfQ.zwdwKCz-DaC4Hc_XWRcZnqIVje09ZMYJuTxBtRH5GT0",
+      process.env.SUPABASE_SERVICE_ROLE_KEY || "sb_secret_VwoW78mmZFWGBL9Qq7aA0A_KjfjEXsZ",
     ENCRYPTION_KEY:
       process.env.ENCRYPTION_KEY ||
       process.env.WACRM_ENCRYPTION_KEY ||
@@ -104,7 +102,7 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_SITE_URL:
       process.env.NEXT_PUBLIC_SITE_URL ||
       process.env.NEXT_PUBLIC_APP_URL ||
-      "https://crm.gujaratbio.com",
+      "https://waba.neemneem.com",
   },
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
