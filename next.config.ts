@@ -82,27 +82,14 @@ const nextConfig: NextConfig = {
       process.env.NEXT_PUBLIC_SUPABASE_URL || "https://wacrm-supabase-proxy.gafarbvn.workers.dev",
     NEXT_PUBLIC_SUPABASE_ANON_KEY:
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_YzWkM8-x4Sa6J0Hj1tU-QQ_WwJgWUFy",
-    SUPABASE_SERVICE_ROLE_KEY:
-      process.env.SUPABASE_SERVICE_ROLE_KEY || "sb_secret_VwoW78mmZFWGBL9Qq7aA0A_KjfjEXsZ",
-    ENCRYPTION_KEY:
-      process.env.ENCRYPTION_KEY ||
-      process.env.WACRM_ENCRYPTION_KEY ||
-      "1b5d76f11a1f1aaeb36ceb52ff3ceaa5ec28ee0843facd170328cfd60b7a4488",
-    META_APP_SECRET:
-      process.env.META_APP_SECRET ||
-      process.env.WHATSAPP_APP_SECRET ||
-      "b0585ba0269b041bd83a4af8e5b53e21",
-    META_APP_ID:
-      process.env.META_APP_ID || "591902940025632",
-    WHATSAPP_VERIFY_TOKEN:
-      process.env.WHATSAPP_VERIFY_TOKEN || "wacrm-secret-2026",
-    AUTOMATION_CRON_SECRET:
-      process.env.AUTOMATION_CRON_SECRET ||
-      "98ff1cb708de0b1333c176542e4b9a04f7fc41c27c96ca255f3fff8926f320ee",
     NEXT_PUBLIC_SITE_URL:
       process.env.NEXT_PUBLIC_SITE_URL ||
       process.env.NEXT_PUBLIC_APP_URL ||
       "https://waba.neemneem.com",
+    META_APP_ID:
+      process.env.META_APP_ID || "591902940025632",
+    WHATSAPP_VERIFY_TOKEN:
+      process.env.WHATSAPP_VERIFY_TOKEN || "wacrm-secret-2026",
   },
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
